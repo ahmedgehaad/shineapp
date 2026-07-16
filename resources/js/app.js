@@ -29,6 +29,8 @@ document.addEventListener('DOMContentLoaded', function () {
 
     // FAQ accordion
     document.querySelectorAll('.faq-q').forEach(function (q) {
+        if (q.dataset.bound === '1') return;
+        q.dataset.bound = '1';
         q.addEventListener('click', function () {
             const item = this.closest('.faq-item');
             const wasOpen = item.classList.contains('open');
@@ -39,6 +41,8 @@ document.addEventListener('DOMContentLoaded', function () {
 
     // Generic tabs (data-tabs container)
     document.querySelectorAll('[data-tabs]').forEach(function (tabsContainer) {
+        if (tabsContainer.dataset.bound === '1') return;
+        tabsContainer.dataset.bound = '1';
         const buttons = tabsContainer.querySelectorAll('[data-tab]');
         let scope = tabsContainer.parentElement;
         while (scope && !scope.querySelector('[data-panel]')) {
@@ -108,6 +112,8 @@ document.addEventListener('DOMContentLoaded', function () {
 
     // Smooth scroll for anchors
     document.querySelectorAll('a[href^="#"]').forEach(function (a) {
+        if (a.dataset.bound === '1') return;
+        a.dataset.bound = '1';
         a.addEventListener('click', function (e) {
             const target = document.querySelector(this.getAttribute('href'));
             if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
@@ -116,6 +122,8 @@ document.addEventListener('DOMContentLoaded', function () {
 
     // Photo gallery lightbox
     document.querySelectorAll('.portfolio-grid img, .gallery-img').forEach(function (img) {
+        if (img.dataset.bound === '1') return;
+        img.dataset.bound = '1';
         img.style.cursor = 'pointer';
         img.addEventListener('click', function () {
             const overlay = document.createElement('div');
@@ -217,6 +225,7 @@ function initDynamicPage(root) {
 }
 
 function isPublicPjaxLink(link) {
+    return false;
     if (!link || !link.href) return false;
     if (link.target && link.target !== '_self') return false;
     if (link.hasAttribute('download')) return false;
@@ -314,7 +323,7 @@ function syncServiceCard(card) {
     fields.buffer.textContent = 'تجهيز ' + (card.dataset.servicePrep || 0) + 'د / تنظيف ' + (card.dataset.serviceCleanup || 0) + 'د';
     fields.price.textContent = (card.dataset.servicePrice || '-') + ' جنيه';
     fields.homePrice.textContent = card.dataset.serviceHomePrice ? card.dataset.serviceHomePrice + ' جنيه' : 'غير متاح';
-    fields.deposit.textContent = (card.dataset.serviceDeposit || 0) + '%';
+    if (fields.deposit) fields.deposit.textContent = (card.dataset.serviceDeposit || 0) + '%';
     if (fields.note) {
         if (card.dataset.serviceNote) {
             fields.note.textContent = card.dataset.serviceNote;
@@ -445,12 +454,6 @@ document.addEventListener('click', function (event) {
 });
 
 window.addEventListener('popstate', function () {
-    if (!document.querySelector('[data-booking-shell]')) {
-        navigateMain(window.location.href, false).catch(function () {
-            window.location.reload();
-        });
-        return;
-    }
     if (!document.querySelector('[data-booking-shell]')) return;
     fetch(window.location.href, {
         credentials: 'same-origin',

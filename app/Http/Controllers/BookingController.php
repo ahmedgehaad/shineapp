@@ -175,7 +175,7 @@ class BookingController extends Controller
 
         if (! $slot) {
             session()->forget('booking.slot_id');
-            return redirect()->route('booking.time')->withErrors(['slot_id' => 'الموعد لم يعد متاحًا. اختاري موعدًا آخر.']);
+            return redirect()->route('booking.time')->withErrors(['slot_id' => 'الموعد لم يعد متاحا. اختاري موعدا آخر.']);
         }
 
         $pivot = $expert->services()->where('service_id', $service->id)->first()?->pivot;
@@ -211,7 +211,7 @@ class BookingController extends Controller
             'discount_amount' => $discountAmount,
             'total_amount' => max(0, $servicePrice - $discountAmount),
             'deposit_percent' => $depositPercent,
-            'payment_method' => 'wallet',
+            'payment_method' => 'instapay',
             'payment_status' => 'pending',
             'deposit_receipt_path' => $receiptPath,
             'deposit_transfer_reference' => $request->deposit_transfer_reference,
@@ -250,7 +250,7 @@ class BookingController extends Controller
 
         if (! $booking) {
             return back()
-                ->withErrors(['booking_reference' => 'لم نجد حجزًا بهذه البيانات. تأكدي من رقم الحجز ورقم الهاتف.'])
+                ->withErrors(['booking_reference' => 'لم نجد حجزا بهذه البيانات. تأكدي من رقم الحجز ورقم الهاتف.'])
                 ->withInput();
         }
 
